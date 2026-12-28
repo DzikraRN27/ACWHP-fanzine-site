@@ -1,0 +1,64 @@
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+
+    padding: clamp(0.20rem, 0.75vw, 1.25rem) clamp(1rem, 2.5vw, 2rem);
+    background-color: var(--header-bg);
+}
+
+.navbar-emblem {
+    display: inline-flex;
+    align-items: center;
+    gap: clamp(0.5rem, 1.2vw, 0.9rem);
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.navbar-icon {
+    height: clamp(38px, 4vw, 54px);
+    width: auto;
+    display: block;
+    image-rendering: pixelated;
+}
+
+.navbar-title {
+    font-family: var(--second-family);
+    font-weight: normal;
+    font-size: clamp(2rem, 3.2vw, 2.75rem);
+    line-height: 1;
+    color: var(--wc-6);
+    white-space: nowrap;
+}
+
+.navbar-links {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.25rem, 2.5vw, 2.25rem);
+    flex-wrap: wrap;
+}
+
+.navbar-link {
+    font-family: var(--font-family);
+    font-size: clamp(0.6rem, 0.85vw, 0.75rem);
+    letter-spacing: 0.04em;
+    color: var(--white);
+    text-decoration: none;
+    line-height: 1.6;
+    transition: color 0.15s ease;
+}
+
+.navbar-link:hover,
+.navbar-link:focus-visible {
+    color: var(--gray-400);
+}
+
+.navbar-link:focus-visible {
+    outline: 2px solid var(--white);
+    outline-offset: 4px;
+}

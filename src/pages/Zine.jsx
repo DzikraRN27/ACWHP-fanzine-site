@@ -1,0 +1,363 @@
+import { useState, useEffect, useRef } from 'react';
+import { Document, Page, pdfjs } from 'react-pdf';
+import 'react-pdf/dist/Page/AnnotationLayer.css';
+import 'react-pdf/dist/Page/TextLayer.css';
+import Navbar from '../components/Navbar';
+import './Zine.css';
+
+pdfjs.GlobalWorkerOptions.workerSrc = new URL(
+    'pdfjs-dist/build/pdf.worker.min.mjs',
+    import.meta.url
+).toString();
+
+function getPrevPage(current, total) {
+    if (current <= 1) return 1;
+
+    if (total && current === total) {
+        return total % 2 === 1
+        ? Math.max(1, total - 1)
+        : Math.max(1, total - 2);
+    }
+
+    return Math.max(1, current - 2);
+}
+
+function getNextPage(current, total) {
+    if (!total || current >= total) return current;
+    if (current === 1) return Math.min(2, total);
+
+    const next = current + 2;
+    return next >= total ? total : next;
+}
+
+function normalizeTargetPage(target, total) {
+    if (!total) return 1;
+    const clamped = Math.min(total, Math.max(1, target));
+    if (clamped === 1 || clamped === total) return clamped;
+
+    return clamped % 2 === 1 ? clamped - 1 : clamped;
+}
+
+function PageIndicator({
+    pageLabel,
+    numPages,
+    isEditing,
+    pageInput,
+    onStartEdit,
+    onInputChange,
+    onCommit,
+    onCancel,
+    className = '',
+}) {
+    if (!isEditing) {
+    return (
+      <span
+        className={`zine-page-indicator ${className}`.trim()}
+        onClick={onStartEdit}
+        role="button"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            onStartEdit();
+          }
+        }}
+        title="Click to jump to a page"
+      >
+        Page {pageLabel} of {numPages ?? '…'}
+      </span>
+    );
+  }
+
+  return (
+    <span
+      className={`zine-page-indicator zine-page-indicator--editing ${className}`.trim()}
+    >
+      Page{' '}
+      <input
+        type="number"
+        className="zine-page-input"
+        value={pageInput}
+        onChange={(e) => onInputChange(e.target.value)}
+        onFocus={(e) => e.target.select()}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            onCommit();
+          } else if (e.key === 'Escape') {
+            e.preventDefault();
+            onCancel();
+          }
+        }}
+        onBlur={onCommit}
+        min={1}
+        max={numPages ?? 1}
+        autoFocus
+      />{' '}
+      of {numPages ?? '…'}
+    </span>
+  );
+}
+
+function Zine() {
+    const [numPages, setNumPages] = useState(null);
+    const [pageNumber, setPageNumber] = useState(1);
+    const [viewerHeight, setViewerHeight] = useState(600);
+    const [isExpanded, setIsExpanded] = useState(false);
+    const viewerRef = useRef(null);
+    const [isEditingPage, setIsEditingPage] = useState(false);
+    const [pageInput, setPageInput] = useState('');
+    const isFrontCover = pageNumber === 1;
+    const isBackCover = numPages !== null && pageNumber === numPages;
+
+    const rightPage = 
+        numPages !== null &&
+        !isFrontCover &&
+        !isBackCover && 
+        pageNumber + 1 < numPages
+            ? pageNumber + 1
+            : null;
+
+    const pageLabel = rightPage ? `${pageNumber}-${rightPage}` : `${pageNumber}`;
+
+    useEffect(() => {
+        function updateHeight() {
+            const offset = isExpanded ? 130 : 210;
+            setViewerHeight(Math.max(400, window.innerHeight - offset));
+        }
+
+        updateHeight();
+        window.addEventListener('resize', updateHeight);
+        document.addEventListener('fullscreenchange', updateHeight);
+
+        return () => {
+            window.removeEventListener('resize', updateHeight);
+            document.removeEventListener('fullscreenchange', updateHeight);
+        }
+    }, [isExpanded]);
+
+    function openExpanded() {
+        setIsEditingPage(false);
+        setIsExpanded(true);
+
+        const el = viewerRef.current;
+        if (!el) return;
+
+        const request = el.requestFullscreen || el.webkitRequestFullscreen;
+        if (request) {
+            try {
+                const result = request.call(el);
+                if(result && typeof result.catch === 'function') {
+                    result.catch(() => null);
+                }
+            } catch {
+                return;
+            }
+        }
+    }
+
+    function closeExpanded() {
+        setIsEditingPage(false);
+        setIsExpanded(false);
+
+        const exit = document.exitFullscreen || document.webkitExitFullscreen;
+        const fsElement =
+            document.fullscreenElement || document.webkitFullscreenElement;
+
+    if (fsElement && exit) {
+      try {
+        const result = exit.call(document);
+        if (result && typeof result.catch === 'function') {
+          result.catch(() => null);
+        }
+      } catch {
+        return; 
+      }
+    }
+    }
+
+    useEffect(() => {
+    function handleFullscreenChange() {
+        const fsElement =
+            document.fullscreenElement || document.webkitFullscreenElement;
+        if (!fsElement) {
+            setIsExpanded(false);
+        }
+    }
+
+    document.addEventListener('fullscreenchange', handleFullscreenChange);
+    document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
+
+    return () => {
+      document.removeEventListener('fullscreenchange', handleFullscreenChange);
+      document.removeEventListener('webkitfullscreenchange', handleFullscreenChange);
+    };
+  }, []);
+
+    useEffect(() => {
+        if (!isExpanded) return;
+
+        function handleKeyDown(e) {
+            if(e.key === 'Escape') closeExpanded();
+            if(e.key === 'ArrowLeft') {
+                setIsEditingPage(false);
+                setPageNumber((p) => getPrevPage(p, numPages));
+            }
+            if(e.key === 'ArrowRight') {
+                setIsEditingPage(false);
+                setPageNumber((p) => getNextPage(p, numPages));
+            }
+        }
+
+        document.body.style.overflow = 'hidden';
+        window.addEventListener('keydown', handleKeyDown);
+
+        return () => {
+            document.body.style.overflow = '';
+            window.removeEventListener('keydown', handleKeyDown);
+        };
+    }, [isExpanded, numPages])
+
+    function onDocumentLoadSuccess({ numPages }) {
+        setNumPages(numPages);
+    }
+
+    function startEditingPage() {
+        if (!numPages) return;
+        setPageInput(String(pageNumber));
+        setIsEditingPage(true);
+    }
+
+    function cancelEditingPage() {
+        setIsEditingPage(false);
+    }
+
+    function commitPageInput() {
+        const parsed = parseInt(pageInput, 10);
+            if (!Number.isNaN(parsed) && numPages) {
+                const clamped = Math.min(numPages, Math.max(1, parsed));
+                const target = normalizeTargetPage(clamped, numPages);
+            setPageNumber(target);
+            }
+        setIsEditingPage(false);
+    }
+
+    function stepPage(direction) {
+        setIsEditingPage(false);
+        setPageNumber((p) =>
+        direction === 'prev' ? getPrevPage(p, numPages) : getNextPage(p, numPages));
+  }
+
+    return (
+        <div className="zine-page">
+            <Navbar title="Zine" />
+
+            <main className="zine-content">
+                <div 
+                ref={viewerRef}
+                className={`zine-viewer${isExpanded ? ' is-expanded' : ''}`}
+                >
+                    {isExpanded && (
+                        <button 
+                        type="button"
+                        className="zine-overlay-close"
+                        onClick={closeExpanded}
+                        >
+                           ✕ CLOSE 
+                        </button>
+                    )}
+
+                    <button
+                        type="button"
+                        className="zine-side-btn"
+                        onClick={() => stepPage('prev')}
+                        disabled={pageNumber <= 1}
+                        aria-label="previous page"
+                    >
+                        &#8249;
+                    </button>
+
+                    <div className="zine-page-frame">
+                        <Document
+                            file="/acwhp_single.pdf"
+                            onLoadSuccess={onDocumentLoadSuccess}
+                        loading={<p className="zine-loading">Loading zine…</p>}
+                        >
+                            <Page
+                                pageNumber={pageNumber}
+                                height={viewerHeight}
+                                className="zine-pdf-page"
+                            />
+                            {rightPage && (
+                                <Page
+                                    pageNumber={rightPage}
+                                    height={viewerHeight}
+                                    className="zine-pdf-page"
+                                />
+                            )}
+                        </Document>
+                    </div>
+
+                    <button
+                        type="button"
+                        className="zine-side-btn"
+                        onClick={() => stepPage('next')}
+                        disabled={numPages !== null && pageNumber >= numPages}
+                        aria-label="Next page"
+                    >
+                        &#8250;
+                    </button>
+
+                    {isExpanded && (
+                            <PageIndicator 
+                                pageLabel={pageLabel}
+                                numPages={numPages}
+                                isEditing={isEditingPage}
+                                pageInput={pageInput}
+                                onStartEdit={startEditingPage}
+                                onInputChange={setPageInput}
+                                onCommit={commitPageInput}
+                                onCancel={cancelEditingPage}
+                                className="zine-overlay-indicator"
+                            />                                
+                    )}
+                </div>
+
+                    {!isExpanded && (
+                            <PageIndicator 
+                                pageLabel={pageLabel}
+                                numPages={numPages}
+                                isEditing={isEditingPage}
+                                pageInput={pageInput}
+                                onStartEdit={startEditingPage}
+                                onInputChange={setPageInput}
+                                onCommit={commitPageInput}
+                                onCancel={cancelEditingPage}
+                            />                                               
+                    )}
+
+                {!isExpanded && (<div className="zine-actions">
+                    <button 
+                        type="button"
+                        className="zine-expand-btn"
+                        onClick={openExpanded}
+                    >
+                        EXPAND VIEW
+                    </button>
+                
+
+                <a 
+                href="acwhp_draft_.pdf"
+                download="ACWHP_zine.pdf"
+                className="zine-download-btn"
+                >
+                    Download Zine (PDF)
+                </a>
+                </div>
+                )}
+            </main>
+        </div>
+    );
+}
+
+export default Zine;

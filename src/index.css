@@ -1,0 +1,73 @@
+:root {
+  /* Colors */
+  --white: #fff;
+	--light-gray-200: #e0dede;
+	--gray-400: #908c8c;
+	--dark-gray-800: #4c4949;
+	--black: #000;
+	--wc-1: #061326;
+	--wc-2: #0e456e;
+	--wc-3: #60c1e5;
+	--wc-4: #a0e0ef;
+	--wc-5: #c23e73;
+	--wc-6: #bf092f;
+  
+  /* Header backing */
+  --header-bg: rgba(0, 0, 0, 0.90);
+  --header-height: 140px;
+
+  /* Fonts */
+  --font-family: "Press Start 2P", sans-serif;
+  --second-family: "Pirata One", sans-serif;
+  --font3: "Arial", sans-serif;  
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--black);
+  
+}
+
+.page-transition {
+  opacity: 1;
+}
+
+.page-transition.stage-entering {
+  animation: pageFadeIn 0.35s ease forwards;
+}
+
+.page-transition.stage-exiting {
+  animation: pageFadeOut 0.25s ease forwards;
+  pointer-events: none; 
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pageFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition.stage-entering,
+  .page-transition.stage-exiting {
+    animation-duration: 0.01ms;
+  }
+}

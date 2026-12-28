@@ -1,0 +1,164 @@
+import Navbar from '../components/Navbar';
+import './Merch.css';
+
+const SOCIAL_ICONS = {
+    twitter: '/merch/icons/twitter.png',
+    bluesky: '/merch/icons/bluesky.webp',
+    tumblr: '/merch/icons/tumblr.png',
+    instagram: '/merch/icons/instagram.png',
+    website: '/merch/icons/www.png',
+    ao3: '/merch/icons/ao3.png',
+};
+
+const MERCH_ITEMS = [
+    {
+        id: 1,
+        type: 'Paper Doll',
+        artists: [
+            {
+                name: 'DonDad',
+                socials: [
+                    { platform: 'bluesky', label: 'dondadarts'},
+                    { platform: 'tumblr', label: 'donaldtheduckdad'}
+                ],
+            },
+        ],
+        image: '/merch/merchmedia/paperdoll_dondad.png',
+        downloadFile: '/merch/downloadables/paper_doll_dondad.png',
+        downloadName: 'DonDad ACWHP Merch.png'
+    },
+    {
+        id: 2,
+        type: 'Lockscreen + Homescreen + Icons',
+        artists: [
+            {
+                name: 'Moni',
+                socials: [
+                    { platform: 'tumblr', label: 'monicracar'},
+                    { platform: 'instagram', label: 'monicracar'},
+                    { platform: 'twitter', label: 'monicracar'}
+                ],
+            },
+            {
+                name: 'Monster-Kind',
+                socials: [
+                    { platform: 'twitter', label: 'Monster_kinds'},
+                    { platform: 'tumblr', label: 'monster-kind'},
+                ],
+            },
+        ],
+        image: '/merch/merchmedia/moni-monster-kind.png',
+        downloadFile: '/merch/downloadables/monixmonster-kind.zip',
+        downloadName: 'Moni + Monster-Kind ACWHP Merch.zip'
+    },
+    {
+        id: 3,
+        type: 'Wallpaper',
+        artists: [
+            {
+                name: 'Professional_D',
+                socials: [
+                    { platform: 'tumblr', label: 'professional-D'},
+                    { platform: 'instagram', label: 'Im_going_to_fucking_lose_it'},
+                    { platform: 'bluesky', label: 'professional-d'}
+                ],
+            },
+        ],
+        image: '/merch/merchmedia/ProfessionalD.png',
+        downloadFile: '/merch/downloadables/professionald.psd',
+        downloadName: 'Professional_D ACWHP Merch.psd'
+    },
+    {
+        id: 4,
+        type: 'Coloring Page + Stamp',
+        artists: [
+            {
+                name: 'Moni',
+                socials: [
+                    { platform: 'tumblr', label: 'monicracar'},
+                    { platform: 'instagram', label: 'monicracar'},
+                    { platform: 'twitter', label: 'monicracar'}
+                ],
+            },
+        ],
+        image: '/merch/merchmedia/moni.png',
+        downloadFile: '/merch/downloadables/moni.zip',
+        downloadName: 'Moni ACWHP Merch.zip'
+    }
+];
+
+function Merch() {
+    return (
+        <div className="merch-page">
+            <Navbar title="Merch Showcase" />
+
+            <main className="merch-content">
+                <div className="merch-grid">
+                    {MERCH_ITEMS.map((item) => {
+                        const artistNames = item.artists.map((artist) => artist.name).join(' + ');
+
+                        return (
+                            <article key={item.id} className="merch-card">
+                                <img 
+                                    src={item.image}
+                                    alt={`${item.type} by ${artistNames}`}
+                                    className="merch-card__image"
+                                    loading="lazy"
+                                />
+
+                                <h2 className="merch-card__artist">{artistNames}</h2>
+                                <p className="merch-card__type">{item.type}</p>
+
+                                <div className="merch-card__socials-grid">
+                                    {item.artists.map((artist) => (
+                                        <div key={artist.name} className="merch-card__artist-col">
+                                           
+
+                                            <ul className="merch-card__socials">
+                                                {artist.socials.map((social) => {
+                                                    const iconSrc = SOCIAL_ICONS[social.platform];
+                                                    
+                                                    return (
+                                                        <li key={`${artist.name}-${social.platform}-${social.label}`}>
+                                                            <span className="merch-card__social-text">
+                                                                {iconSrc && (
+                                                                    <img 
+                                                                        src={iconSrc}
+                                                                        alt=""
+                                                                        aria-hidden="true"
+                                                                        className="merch-card__social-icon"
+                                                                    />
+                                                                )}
+                                                                <span>{social.label}</span>
+                                                            </span>
+                                                        </li>
+                                                    );
+                                                })}
+                                            </ul>
+                                        </div>
+                                    ))}
+                                </div>
+
+                                <a 
+                                    href={item.downloadFile}
+                                    download={item.downloadName}
+                                    className="merch-card__download"
+                                >
+                                        <img 
+                                            src="/DownloadButton.png"
+                                            alt=""
+                                            aria-hidden="true"
+                                            classname="merch-card__download-icon merch-card__download-icon--base"
+                                        />
+                                    <span>Download</span>
+                                </a>
+                            </article>
+                        )
+                    })}
+                </div>
+            </main>
+        </div>
+    );
+}
+
+export default Merch;

@@ -1,0 +1,192 @@
+.home {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--black);
+}
+
+.home-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+    height: var(--header-height);
+    background-color: var(--header-bg);
+}
+
+.home-title {
+    position: absolute;
+    top: clamp(12px, 1.651vw, 23.78px);
+    left: 0;
+    right: 0;
+    margin: 0;
+    text-align: center;
+
+    font-family: var(--font-gothic);
+    font-weight: normal;
+    line-height: 1;
+    font-size: clamp(1rem, 5.50vw, 100px);
+
+    white-space: nowrap;
+    font-family: var(--second-family);
+    color: var(--wc-6);
+  
+}
+
+.home-subtitle {
+    position: absolute;
+    top: clamp(4.5rem, 9.776vw, 100px); /* exact 140.78px at >=1440px */
+    left: 0;
+    right: 0;
+    margin: 0;
+    text-align: center;
+
+    font-family: var(--font-family);
+    font-size: clamp(0.5rem, 0.9vw, 0.8rem);
+    line-height: 1.6;
+    letter-spacing: 0.02em;
+    color: var(--wc-6);
+
+    white-space: nowrap;
+}
+
+.home-main {
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    margin: 0 auto;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 1.5rem;
+}
+
+.video-wrapper {
+    width: 100%;
+    max-width: min(
+        760px,
+        calc((100vh - var(--header-height) - 120px) * 16 / 9)
+    );
+
+    margin: 0 auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #000;
+}
+
+.video-wrapper iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
+.home-nav {
+    display: flex;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    width: 100%;
+    margin-top: 190px;
+}
+
+.home-emblem {
+    width: 378px;
+    height: 378px;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    display: block;
+    flex: 0 0 auto;
+    align-self: center;
+    image-rendering: pixelated;
+}
+
+.home-btn {
+    position: relative;
+    display: block;
+    align-self: center;
+    
+
+    width: 180px;
+    height: 100px;
+    flex: 0 0 auto;
+    
+
+    text-decoration: none;
+    cursor: pointer;
+    
+}
+
+.home-btn_base,
+.home-btn_hover {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+    pointer-events: none;
+    object-fit: fill;
+    z-index: 1;
+}
+
+.home-btn_hover {
+    opacity: 0;
+}
+
+.home-btn:hover .home-btn_hover,
+.home-btn:focus-visible .home-btn_hover {
+    opacity: 1;
+}
+
+.home-btn_label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    transform: translate(
+        calc(-50% + var(--btn-nudge-x, 0px)),
+        calc(-50% + var(--btn-nudge-y, 0px))
+    );
+
+    z-index: 2;
+    font-family: var(--font-family);
+    font-size: 1.50rem;
+    letter-spacing: 0.03em;
+    color: var(--black);
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+}
+
+.home-btn:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 4px;
+}
+
+.home-btn:active {
+    transform: translateY(1px);
+}
+
+.home-footer {
+    margin-top: 500px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-bottom: clamp(2rem, 5rem);
+    
+}
+
+.footer_icon {
+    display: block;
+    width: clamp(220px, 24vw, 318px);
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 318 / 164;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
