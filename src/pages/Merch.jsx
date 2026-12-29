@@ -23,7 +23,7 @@ const MERCH_ITEMS = [
                 ],
             },
         ],
-        image: '/merch/merchmedia/paperdoll_dondad.png',
+        image: '/merch/merchmedia/paperdoll_dondad.webp',
         downloadFile: '/merch/downloadables/paper_doll_dondad.png',
         downloadName: 'DonDad ACWHP Merch.png'
     },
@@ -47,7 +47,7 @@ const MERCH_ITEMS = [
                 ],
             },
         ],
-        image: '/merch/merchmedia/moni-monster-kind.png',
+        image: '/merch/merchmedia/moni-monster-kind.webp',
         downloadFile: '/merch/downloadables/monixmonster-kind.zip',
         downloadName: 'Moni + Monster-Kind ACWHP Merch.zip'
     },
@@ -64,7 +64,7 @@ const MERCH_ITEMS = [
                 ],
             },
         ],
-        image: '/merch/merchmedia/ProfessionalD.png',
+        image: '/merch/merchmedia/ProfessionalD.webp',
         downloadFile: '/merch/downloadables/professionald.psd',
         downloadName: 'Professional_D ACWHP Merch.psd'
     },
@@ -81,16 +81,49 @@ const MERCH_ITEMS = [
                 ],
             },
         ],
-        image: '/merch/merchmedia/moni.png',
+        image: '/merch/merchmedia/moni.webp',
         downloadFile: '/merch/downloadables/moni.zip',
         downloadName: 'Moni ACWHP Merch.zip'
+    },
+    {
+        id: 5,
+        type: 'Bookmarks + Stamps',
+        artists: [
+            {
+                name: 'Draaug',
+                socials: [
+                    { platform: 'tumblr', label: 'draaug'},
+                    { platform: 'website', label: 'atrickofthelight.neocities.org'}
+                ],
+            },
+        ],
+        image: '/merch/merchmedia/draaug.gif',
+        downloadFile: '/merch/downloadables/draaug.zip',
+        downloadName: 'Draaug ACWHP Merch.zip'
+    },
+    {
+        id: 6,
+        type: 'Wallpaper + Paper Cage',
+        artists: [
+            {
+                name: 'Attila',
+                socials: [
+                    { platform: 'tumblr', label: 'mirroredgiraffe'},
+                    { platform: 'instagram', label: 'mirroredgiraffe'},
+                    { platform: 'ao3', label: 'mirroredgiraffe'}
+                ],
+            },
+        ],
+        image: '/merch/merchmedia/atilla.webp',
+        downloadFile: '/merch/downloadables/atilla.zip',
+        downloadName: 'Attila ACWHP Merch.zip'
     }
 ];
 
 function Merch() {
     return (
         <div className="merch-page">
-            <Navbar title="Merch Showcase" />
+            <Navbar title="Merch" />
 
             <main className="merch-content">
                 <div className="merch-grid">

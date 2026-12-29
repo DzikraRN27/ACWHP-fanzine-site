@@ -99,6 +99,15 @@ function PageIndicator({
   );
 }
 
+function canUseFullscreen(){
+    return Boolean(
+        document.fullscreenEnabled ||
+        document.webkitFullscreenEnabled ||
+        document.mozFullscreenEnabled ||
+        document.msFullscreenEnabled
+    );
+}
+
 function Zine() {
     const [numPages, setNumPages] = useState(null);
     const [pageNumber, setPageNumber] = useState(1);
@@ -109,6 +118,7 @@ function Zine() {
     const [pageInput, setPageInput] = useState('');
     const isFrontCover = pageNumber === 1;
     const isBackCover = numPages !== null && pageNumber === numPages;
+    const [supportsFullscreen] = useState(canUseFullscreen);
 
     const rightPage = 
         numPages !== null &&
@@ -137,6 +147,8 @@ function Zine() {
     }, [isExpanded]);
 
     function openExpanded() {
+        if (!supportsFullscreen) return;
+
         setIsEditingPage(false);
         setIsExpanded(true);
 
@@ -337,15 +349,16 @@ function Zine() {
                     )}
 
                 {!isExpanded && (<div className="zine-actions">
-                    <button 
+                    {supportsFullscreen && (
+                        <button 
                         type="button"
                         className="zine-expand-btn"
                         onClick={openExpanded}
                     >
                         EXPAND VIEW
                     </button>
-                
-
+                    )}
+        
                 <a 
                 href="acwhp_draft_.pdf"
                 download="ACWHP_zine.pdf"

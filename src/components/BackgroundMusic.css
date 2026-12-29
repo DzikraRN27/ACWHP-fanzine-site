@@ -1,0 +1,55 @@
+.bgm-toggle {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 900; 
+
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.55rem 0.8rem;
+
+    font-family: var(--font-family);
+    font-size: 0.55rem;
+    letter-spacing: 0.04em;
+    line-height: 1;
+
+    color: var(--white);
+    background: rgba(0, 0, 0, 0.78);
+    border: 2px solid var(--white);
+    border-radius: 8px;
+    cursor: pointer;
+
+    transition: background 0.15s ease, color 0.15s ease,
+    border-color 0.15s ease, transform 0.1s ease;
+}
+
+.bgm-toggle:hover {
+    background: var(--black);
+    border-color: var(--gray-400);
+    color: var(--gray-400);
+}
+
+.bgm-toggle:active {
+    transform: translateY(1px);
+}
+
+.bgm-toggle:focus-visible {
+    outline: 2px solid var(--white);
+    outline-offset: 3px;
+}
+
+.bgm-toggle--on {
+    border-color: var(--white);
+    color: var(--white);
+}
+
+/*Mobile*/
+@media (max-width: 640px) {
+    .bgm-toggle {
+        right: 0.6rem;
+        bottom: 0.6rem;
+        padding: 0.5rem 0.65rem;
+        font-size: 0.5rem;
+    }
+}

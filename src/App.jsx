@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import Home from "./pages/Home";
 import Zine from "./pages/Zine";
 import Merch from "./pages/Merch";
+import BackgroundMusic from './components/BackgroundMusic';
 
 function AnimatedRoutes() {
   const location = useLocation();
@@ -48,6 +49,7 @@ function App() {
   return (
     <BrowserRouter>
       <AnimatedRoutes />
+      <BackgroundMusic />
     </BrowserRouter>
   );
 }

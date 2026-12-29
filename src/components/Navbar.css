@@ -2,26 +2,35 @@
     position: sticky;
     top: 0;
     z-index: 100;
-
     width: 100%;
     display: flex;
     align-items: center;
-    gap: clamp(1.25rem, 3vw, 2.5rem);
+    flex-wrap: wrap;
+    gap: clamp(1rem, 2.5vw, 2.5rem);
 
-    padding: clamp(0.20rem, 0.75vw, 1.25rem) clamp(1rem, 2.5vw, 2rem);
-    background-color: var(--header-bg);
+    padding-block: clamp(0.65rem, 1.6vw, 1.25rem);
+    padding-inline: clamp(1rem, 2.5vw, 2rem);
+
+    background-color: var(--black);
 }
 
-.navbar-emblem {
+@media (min-width: 1600px) {
+  .navbar {
+    padding-inline: calc((100vw - 1440px) / 2 + 2rem);
+  }
+}
+
+.navbar-brand {
     display: inline-flex;
     align-items: center;
     gap: clamp(0.5rem, 1.2vw, 0.9rem);
     text-decoration: none;
     flex-shrink: 0;
+    min-width: 0;
 }
 
 .navbar-icon {
-    height: clamp(38px, 4vw, 54px);
+    height: clamp(34px, 4vw, 58px);
     width: auto;
     display: block;
     image-rendering: pixelated;
@@ -30,7 +39,7 @@
 .navbar-title {
     font-family: var(--second-family);
     font-weight: normal;
-    font-size: clamp(2rem, 3.2vw, 2.75rem);
+    font-size: clamp(1.8rem, 3.2vw, 3.25rem);
     line-height: 1;
     color: var(--wc-6);
     white-space: nowrap;
@@ -39,13 +48,13 @@
 .navbar-links {
     display: flex;
     align-items: center;
-    gap: clamp(1.25rem, 2.5vw, 2.25rem);
+    gap: clamp(1rem, 2.5vw, 2.25rem);
     flex-wrap: wrap;
 }
 
 .navbar-link {
     font-family: var(--font-family);
-    font-size: clamp(0.6rem, 0.85vw, 0.75rem);
+    font-size: clamp(0.6rem, 0.85vw, 0.8rem);
     letter-spacing: 0.04em;
     color: var(--white);
     text-decoration: none;
@@ -59,6 +68,38 @@
 }
 
 .navbar-link:focus-visible {
-    outline: 2px solid var(--white);
+    outline: 2px solid var(---white);
     outline-offset: 4px;
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .navbar {
+    gap: 0.5rem 0.75rem;
+    padding-block: 0.65rem;
+    padding-inline: 0.85rem;
+  }
+
+  .navbar-brand {
+    flex: 1 1 auto;
+    gap: 0.5rem;
+  }
+
+  .navbar-icon {
+    height: 34px;
+  }
+
+  .navbar-title {
+    font-size: clamp(1.35rem, 6vw, 1.9rem);
+    white-space: normal;
+    line-height: 1.05;
+  }
+
+  .navbar-links {
+    gap: 1rem;
+  }
+
+  .navbar-link {
+    font-size: 0.6rem;
+  }
 }

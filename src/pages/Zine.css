@@ -325,3 +325,23 @@
 .zine-viewer.is-expanded::backdrop {
     background: var(--black);
 }
+
+/*Mobile*/
+@media (max-width: 640px) {
+    .zine-side-btn {
+        width: clamp(26px, 7vw, 34px);
+        height: clamp(46px, 9vh, 58px);
+        min-width: 0;
+        padding: 0;
+
+        font-size: clamp(0.6rem, 2.4vw, 0.75rem);
+        line-height: 1;
+
+        border-width: 2px;
+        border-radius: 6px;        
+    }
+
+    .zine-viewer {
+        gap: 0.35rem;
+    }
+}
