@@ -324,6 +324,34 @@
 
 .zine-viewer.is-expanded::backdrop {
     background: var(--black);
+
+}
+
+.react-pdf__Page {
+    background-color: #000000;
+}
+
+.react-pdf__Page canvas {
+    background-color: #000000;
+}
+
+.zine-displayed-spread {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+}
+
+.zine-preload-spread {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0;
+    left: -9999px;
+    top: -9999px;
 }
 
 /*Mobile*/

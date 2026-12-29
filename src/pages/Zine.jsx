@@ -5,6 +5,8 @@ import 'react-pdf/dist/Page/TextLayer.css';
 import Navbar from '../components/Navbar';
 import './Zine.css';
 
+const PAGE_CANVAS_BG = '#000000';
+
 pdfjs.GlobalWorkerOptions.workerSrc = new URL(
     'pdfjs-dist/build/pdf.worker.min.mjs',
     import.meta.url
@@ -108,6 +110,46 @@ function canUseFullscreen(){
     );
 }
 
+function PreloadPages({ pageNumber, numPages, viewerHeight }) {
+    if(!numPages) return null;
+
+    const next = getNextPage(pageNumber, numPages);
+    const prev = getPrevPage(pageNumber, numPages);
+    const pagesToPreload = [next, prev].filter(
+        (p, i, arr) => 
+            p !== pageNumber &&
+        p !== next + 1 && 
+        arr.indexOf(p) === i
+    );
+
+    const nextSpreadRight = (() => {
+        if (!numPages || next === 1 || next === numPages) return null;
+        return next + 1 < numPages ? next + 1 : null;
+    })();
+
+    const allPreload = [...new Set([...pagesToPreload, nextSpreadRight])].filter(Boolean);
+
+    return (
+        <>
+        {allPreload.map((p) => (
+            <div 
+                key={p}
+                className="zine-preload-spread"
+                aria-hidden="true"
+            >
+                <Page 
+                    pageNumber={p}
+                    height={viewerHeight}
+                    renderAnnotationLayer={false}
+                    renderTextLayer={false}
+                />
+
+            </div>
+        ))}
+        </>
+    )
+}
+
 function Zine() {
     const [numPages, setNumPages] = useState(null);
     const [pageNumber, setPageNumber] = useState(1);
@@ -119,6 +161,9 @@ function Zine() {
     const isFrontCover = pageNumber === 1;
     const isBackCover = numPages !== null && pageNumber === numPages;
     const [supportsFullscreen] = useState(canUseFullscreen);
+    const [displayedLeft, setDisplayedLeft] = useState(1);
+    const [displayedRight, setDisplayedRight] = useState(null);
+    const targetLeft = pageNumber;
 
     const rightPage = 
         numPages !== null &&
@@ -129,6 +174,10 @@ function Zine() {
             : null;
 
     const pageLabel = rightPage ? `${pageNumber}-${rightPage}` : `${pageNumber}`;
+
+    const targetRight = rightPage;
+
+    const isSwapping = targetLeft !== displayedLeft || targetRight !== displayedRight;
 
     useEffect(() => {
         function updateHeight() {
@@ -234,6 +283,11 @@ function Zine() {
         setNumPages(numPages);
     }
 
+    function handlePageRenderSuccess() {
+        setDisplayedLeft(targetLeft);
+        setDisplayedRight(targetRight);
+    }
+
     function startEditingPage() {
         if (!numPages) return;
         setPageInput(String(pageNumber));
@@ -295,18 +349,51 @@ function Zine() {
                             onLoadSuccess={onDocumentLoadSuccess}
                         loading={<p className="zine-loading">Loading zine…</p>}
                         >
-                            <Page
+                            <div className="zine-displayed-spread">
+                                 <Page
                                 pageNumber={pageNumber}
                                 height={viewerHeight}
+                                canvasBackground={PAGE_CANVAS_BG}
                                 className="zine-pdf-page"
                             />
                             {rightPage && (
                                 <Page
                                     pageNumber={rightPage}
                                     height={viewerHeight}
+                                    canvasBackground={PAGE_CANVAS_BG}
                                     className="zine-pdf-page"
                                 />
                             )}
+                            </div>
+
+                            {isSwapping && (
+                                <div className="zine-preload-spread">
+                                    <Page 
+                                        pageNumber={targetLeft}
+                                        height={viewerHeight}
+                                        canvasBackground={PAGE_CANVAS_BG}
+                                        className="zine-pdf-page"
+                                        onRenderSuccess={handlePageRenderSuccess}
+                                    />
+                                    {targetRight && (
+                                        <Page 
+                                            pageNumber={targetRight}
+                                            height={viewerHeight}
+                                            canvasBackground={PAGE_CANVAS_BG}
+                                            className="zine-pdf-page"
+                                        />
+                                    )}
+                                    
+                                </div>
+                            )}
+
+                            <PreloadPages 
+                                pageNumber={pageNumber}
+                                numPages={numPages}
+                                canvasBackground={PAGE_CANVAS_BG}
+                                viewerHeight={viewerHeight}
+                            />
+                           
                         </Document>
                     </div>
 
