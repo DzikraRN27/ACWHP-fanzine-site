@@ -226,6 +226,7 @@
     .home-nav {
         gap: 1rem 1.25rem;
         margin-top: 2rem;
+        margin-bottom: 4rem;
         padding-inline: 0.75rem;
         box-sizing: border-box;
     }
@@ -247,12 +248,4 @@
         font-size: clamp(1rem, 2.6vw, 0.62rem);
     }
 
-    .home-footer {
-        margin-top: 2rem;
-        padding-bottom: 2.5rem;
-    }
-
-    .footer-icon {
-        width: clamp(160px, 56vw, 240px);
-    }
 }
