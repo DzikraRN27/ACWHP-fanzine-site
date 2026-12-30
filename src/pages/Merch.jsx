@@ -181,7 +181,7 @@ function Merch() {
                                             src="/DownloadButton.png"
                                             alt=""
                                             aria-hidden="true"
-                                            classname="merch-card__download-icon merch-card__download-icon--base"
+                                            classname="merch-card__download-icon"
                                         />
                                     <span>Download</span>
                                 </a>

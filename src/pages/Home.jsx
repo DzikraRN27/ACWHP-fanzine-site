@@ -59,14 +59,6 @@ function Home() {
             </nav>
         </main>
 
-        <footer className="home-footer">
-            <img 
-            src="/KrisSword.png"
-            alt=""
-            aria-hidden="true"
-            className="footer_icon"
-            />
-        </footer>
        </div>
     );
 }

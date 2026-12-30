@@ -6,6 +6,7 @@ import Navbar from '../components/Navbar';
 import './Zine.css';
 
 const PAGE_CANVAS_BG = '#000000';
+const A4_RATIO = 1 / 1.4142;
 
 pdfjs.GlobalWorkerOptions.workerSrc = new URL(
     'pdfjs-dist/build/pdf.worker.min.mjs',
@@ -180,12 +181,36 @@ function Zine() {
     const isSwapping = targetLeft !== displayedLeft || targetRight !== displayedRight;
 
     useEffect(() => {
+
         function updateHeight() {
-            const offset = isExpanded ? 130 : 210;
-            setViewerHeight(Math.max(400, window.innerHeight - offset));
+            const verticalOffset = isExpanded ? 100 : 230;
+            const availableHeight = Math.max(
+                180,
+                window.innerHeight - verticalOffset
+            );
+
+            const viewerWidth = viewerRef.current
+                ? viewerRef.current.clientWidth 
+                : window.innerWidth;
+
+            const narrow = window.innerWidth <= 768;
+
+            const sideControlsWidth = narrow ? 86 : 190;
+            const usableWidth = Math.max(160, viewerWidth - sideControlsWidth);
+
+            const pagesInSpread = rightPage ? 2 : 1;;
+            const widthLimitedHeight = usableWidth / (pagesInSpread * A4_RATIO);
+
+            const targetHeight = isExpanded
+                ? Math.min(availableHeight, widthLimitedHeight)
+                : Math.min(availableHeight, widthLimitedHeight);
+
+
+            setViewerHeight(Math.max(150, Math.floor(targetHeight)));
         }
 
         updateHeight();
+
         window.addEventListener('resize', updateHeight);
         document.addEventListener('fullscreenchange', updateHeight);
 
@@ -193,7 +218,7 @@ function Zine() {
             window.removeEventListener('resize', updateHeight);
             document.removeEventListener('fullscreenchange', updateHeight);
         }
-    }, [isExpanded]);
+    }, [isExpanded, rightPage]);
 
     function openExpanded() {
         if (!supportsFullscreen) return;

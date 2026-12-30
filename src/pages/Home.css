@@ -95,6 +95,7 @@
 
     width: 100%;
     margin-top: clamp(2rem, 7.15vw, 140px);
+    margin-bottom: clamp(2rem, 7.15vw, 140px);
 }
 
 .home-emblem {
@@ -171,28 +172,6 @@
 
 .home-btn:active {
     transform: translateY(1px);
-}
-
-/*footer*/
-
-.home-footer {
-    margin-top: clamp(4rem, 12vh + 4vw, 10rem);
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding-bottom: clamp(2rem, 7vh, 6rem);
-    
-}
-
-.footer_icon {
-    display: block;
-    width: clamp(220px, 12vw, 318px);
-    max-width: 100%;
-    height: auto;
-    aspect-ratio: 318 / 164;
-    object-fit: contain;
-    image-rendering: pixelated;
 }
 
 /*Tablet*/
