@@ -368,23 +368,113 @@
 }
 
 /*Mobile*/
-@media (max-width: 768) {
-    .zine-side-btn {
-        width: 30px;
-        height: 52px;
-        min-width: 0;
-        padding: 0;
 
-        font-size: 0.65rem;
-        line-height: 1;
-
-        border-width: 2px;
-        border-radius: 6px;        
+@media (max-width: 768px) {
+    .zine-content {
+        padding-inline: 0.5rem;
+        overflow-x: clip;
     }
 
-    .zine-viewer {
-        gap: 0.25rem;
-        padding-inline: 0.25rem;
+    .zine-viewer,
+    .zine-viewer.is-expanded {
+        position: relative;
+        width: 100%;
+        max-width: 100vw;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        align-content: center;
+        gap: 0.6rem 0.75rem;
+        padding-inline: 0.5rem;
+        box-sizing: border-box;
+    }
+
+  .zine-viewer.is-expanded {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        width: 100vw;
+        height: 100vh;
+        padding: 3.75rem 0.75rem 1.25rem;
+        background: rgba(0, 0, 0, 0.98);
+        overflow: hidden;
+  }
+
+    .zine-page-frame {
+        order: 1;
+        flex: 0 0 100%;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .zine-side-btn,
+    .zine-prev-btn,
+    .zine-next-btn {
+        order: 2;
+    }
+
+    .zine-page-frame ~ .zine-side-btn,
+    .zine-page-frame ~ .zine-next-btn {
+        order: 3;
+    }
+
+    .zine-side-btn,
+    .zine-prev-btn,
+    .zine-next-btn,
+    .zine-viewer.is-expanded .zine-side-btn,
+    .zine-viewer.is-expanded .zine-prev-btn,
+    .zine-viewer.is-expanded .zine-next-btn {
+        flex: 0 0 auto;
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        padding: 0;
+        font-size: 0.85rem;
+        line-height: 1;
+        border-width: 3px;
+        border-radius: 8px;
+        box-shadow: 2px 2px 0 #000000;
+    }
+
+    .zine-viewer.is-expanded .zine-overlay-indicator {
+        order: 4;
+        flex: 0 0 100%;
+        position: static;
+        transform: none;
+        margin: 0.15rem 0 0;
+        text-align: center;
+        font-size: 0.6rem;
+    }
+
+    .zine-overlay-close {
+        top: 0.75rem;
+        right: 0.75rem;
+        padding: 0.5rem 0.75rem;
+        font-size: 0.6rem;
+        border-width: 2px;
+        z-index: 1001;
+    }
+
+    .zine-page-indicator {
+        font-size: 0.6rem;
+    }
+
+    .zine-actions {
+        gap: 0.6rem;
+        margin-top: 0.25rem;
+    }
+
+    .zine-expand-btn,
+    .zine-download-btn {
+        padding: 0.55rem 0.85rem;
+        font-size: 0.58rem;
     }
 }
 

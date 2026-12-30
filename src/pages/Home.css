@@ -94,8 +94,8 @@
     justify-content: center;
 
     width: 100%;
-    margin-top: clamp(2rem, 7.15vw, 140px);
-    margin-bottom: clamp(2rem, 7.15vw, 140px);
+    margin-top: clamp(2rem, 10vw, 90px);
+    margin-bottom: clamp(2rem, 10vw, 200px);
 }
 
 .home-emblem {
@@ -219,7 +219,7 @@
     }
 
     .video-wrapper {
-        max-width: 100%;
+        max-width: 80%;
         border-radius: 8px;
     }
 

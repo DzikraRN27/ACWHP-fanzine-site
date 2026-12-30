@@ -183,30 +183,33 @@ function Zine() {
     useEffect(() => {
 
         function updateHeight() {
-            const verticalOffset = isExpanded ? 100 : 230;
+            const narrow = window.innerWidth <= 768;
+            const verticalOffset = narrow 
+                ? isExpanded
+                    ? 170
+                    : 290
+                : isExpanded
+                    ? 100
+                    : 210;
+
             const availableHeight = Math.max(
-                180,
+                160,
                 window.innerHeight - verticalOffset
             );
 
             const viewerWidth = viewerRef.current
                 ? viewerRef.current.clientWidth 
-                : window.innerWidth;
+                : window.innerWidth;    
 
-            const narrow = window.innerWidth <= 768;
-
-            const sideControlsWidth = narrow ? 86 : 190;
-            const usableWidth = Math.max(160, viewerWidth - sideControlsWidth);
+            const horizontalPadding = narrow ? 24 : 190;
+            const usableWidth = Math.max(160, viewerWidth - horizontalPadding);
 
             const pagesInSpread = rightPage ? 2 : 1;;
             const widthLimitedHeight = usableWidth / (pagesInSpread * A4_RATIO);
 
-            const targetHeight = isExpanded
-                ? Math.min(availableHeight, widthLimitedHeight)
-                : Math.min(availableHeight, widthLimitedHeight);
+            const targetHeight = Math.min(availableHeight, widthLimitedHeight);
 
-
-            setViewerHeight(Math.max(150, Math.floor(targetHeight)));
+            setViewerHeight(Math.max(140, Math.floor(targetHeight)));
         }
 
         updateHeight();
