@@ -190,6 +190,54 @@ function Merch() {
                     })}
                 </div>
             </main>
+
+            <footer className="merch-footer">
+                <h1 className="merch-music">ACWHP Background Music</h1>
+                 <img 
+                                    src="/merch/merchmedia/outerlet.webp"
+                                    alt=""
+                                    className="merch-bgm__image"
+                                    loading="lazy"
+                                />
+                <h2 className="music-title">Piano That May Not Be Played That Well</h2>
+                <div className="music-credits">
+                    <p>Composed by Toby Fox</p>
+                    <p>Arranged by Outerlet</p>
+                    
+                    <span className="merch-bgm__social-text">                                           
+                        <img 
+                            src="/merch/icons/twitter.png"
+                            alt=""
+                            aria-hidden="true"
+                            className="merch-bgm__social-icon"
+                        />
+                        <span>Outerlet_</span>
+                    </span>
+                    <span className="merch-bgm__social-text">                                           
+                        <img 
+                            src="/merch/icons/youtube.webp"
+                            alt=""
+                            aria-hidden="true"
+                            className="merch-bgm__social-icon"
+                        />
+                        <span>Outerlet</span>
+                    </span>
+                </div>
+                    <a 
+                                    href="/merch/downloadables/outerlet_ptmnbptw.zip"
+                                    download="Outerlet PTMNBPTW.zip"
+                                    className="merch-card__download"
+                                >
+                                        <img 
+                                            src="/DownloadButton.png"
+                                            alt=""
+                                            aria-hidden="true"
+                                            classname="merch-card__download-icon"
+                                        />
+                                    <span>Download</span>
+                                </a>
+
+            </footer>
         </div>
     );
 }

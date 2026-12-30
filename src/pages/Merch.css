@@ -173,3 +173,113 @@
     grid-template-columns: 1fr;
   }
 }
+
+.merch-footer {
+    width: 100%;
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    padding: clamp(2.5rem, 6vh, 4.5rem) 1rem clamp(4.5rem, 12vh, 7rem);
+    gap: clamp(0.65rem, 1.8vh, 1rem);
+    box-sizing: border-box;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.merch-music {
+    margin: 0;
+    font-family: var(--font-family);
+    font-weight: normal;
+    font-size: clamp(0.68rem, 1.1vw, 0.85rem);
+    letter-spacing: 0.04em;
+    line-height: 1.5;
+    color: var(--wc-6);
+}
+
+.music-title {
+    margin: 0;
+    font-family: var(--second-family);
+    font-weight: normal;
+    font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+    line-height: 1.1;
+    color: var(--white);
+}
+
+.music-credits {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    font-family: Arial;
+    font-size: clamp(0.82rem, 1vw, 0.92rem);
+    line-height: 1.4;
+    color: var(--white);
+    opacity: 0.9;
+}
+
+.music-credits p {
+    margin: 0;
+}
+
+.merch-bgm__social-text {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    color: inherit;
+}
+
+.merch-bgm__social-icon {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+}
+
+.merch-bgm__image {
+    max-width: 320px;
+    flex-direction: column;
+    width: 100%;
+    object-fit: cover;
+    display: block;
+    background: #9e9e9e;
+}
+
+/*Mobile*/
+
+@media (max-width: 640px) {
+    .merch-footer {
+        padding: 2rem 1rem 6.5rem;
+        gap: 0.65rem;
+    }
+
+    .merch-music {
+        font-size: 0.62rem;
+        line-height: 1.6;
+    }
+
+    .music-title {
+        font-size: clamp(1.35rem, 6vw, 1.75rem);
+    }
+
+    .music-credits {
+        font-size: 0.8rem;
+        gap: 0.2rem;
+    }
+
+    .merch-music_download {
+        font-size: 0.82rem;
+        gap: 0.4rem;
+    }
+
+    .merch-music_download .merch-card__download-icon {
+        width: 28px;
+    }
+}

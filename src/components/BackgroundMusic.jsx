@@ -5,6 +5,8 @@ const STORAGE_KEY_MUTED = 'acwhp-bgm-muted';
 const STORAGE_KEY_VOLUME = 'acwhp-bgm-volume';
 
 const DEFAULT_VOLUME = 0.4;
+const TRACK_TITLE = 'Piano That May Not Be Played That Well';
+const TRACK_ARRANGER = "Arranged by Outerlet";
 
 function readStoredVolume() {
     const raw = localStorage.getItem(STORAGE_KEY_VOLUME);
@@ -115,7 +117,13 @@ function BackgroundMusic() {
         />
 
         <div className="bgm-controls">
-            <button 
+            <div className="bgm-controls__info">
+                <span className="bgm-controls__title">{TRACK_TITLE}</span>
+                <span className="bgm-controls__arranger">{TRACK_ARRANGER}</span>
+            </div>
+
+            <div className="bgm-controls__row">
+                <button 
                 type="button"
                 className={`bgm-toggle${isAudible ? ' bgm-toggle--on' : ''}`}
                 onClick={toggleMusic}
@@ -123,7 +131,7 @@ function BackgroundMusic() {
                 aria-label={isAudible ? 'Mute background music' : 'Play background music'}
                 title={isAudible ? 'Mute background music' : 'Play background music'}
             >
-                {isAudible ? 'BGM ON' : 'BGM OFF'}
+                {isAudible ? 'ON' : 'OFF'}
             </button>
 
             <div className="bgm-volume">
@@ -146,7 +154,7 @@ function BackgroundMusic() {
                 <span className="bgm-volume__value" aria-hidden="true">
                     {volumePercent}
                 </span>
-
+            </div>
             </div>
         </div>
 
