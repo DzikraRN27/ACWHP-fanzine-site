@@ -114,8 +114,8 @@ const MERCH_ITEMS = [
                 ],
             },
         ],
-        image: '/merch/merchmedia/atilla.webp',
-        downloadFile: '/merch/downloadables/atilla.zip',
+        image: '/merch/merchmedia/attila.webp',
+        downloadFile: '/merch/downloadables/attila.zip',
         downloadName: 'Attila ACWHP Merch.zip'
     }
 ];
