@@ -109,7 +109,7 @@ function BackgroundMusic() {
         <>
         <audio 
             ref={audioRef}
-            src="/outerlet_bg.mp3"
+            src="/outerlet_bgm.mp3"
             loop
             preload="auto"
             onPlay={() => setIsPlaying(true)}

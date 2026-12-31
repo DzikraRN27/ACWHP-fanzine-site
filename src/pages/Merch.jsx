@@ -24,8 +24,8 @@ const MERCH_ITEMS = [
             },
         ],
         image: '/merch/merchmedia/paperdoll_dondad.webp',
-        downloadFile: '/merch/downloadables/paper_doll_dondad.png',
-        downloadName: 'DonDad ACWHP Merch.png'
+        downloadFile: '/merch/downloadables/dondad-merch.zip',
+        downloadName: 'DonDad ACWHP Merch.zip'
     },
     {
         id: 2,
@@ -47,8 +47,8 @@ const MERCH_ITEMS = [
                 ],
             },
         ],
-        image: '/merch/merchmedia/moni-monster-kind.webp',
-        downloadFile: '/merch/downloadables/monixmonster-kind.zip',
+        image: '/merch/merchmedia/moni_monster-kind.webp',
+        downloadFile: '/merch/downloadables/moni-monster-kind-merch.zip',
         downloadName: 'Moni + Monster-Kind ACWHP Merch.zip'
     },
     {
@@ -65,8 +65,8 @@ const MERCH_ITEMS = [
             },
         ],
         image: '/merch/merchmedia/ProfessionalD.webp',
-        downloadFile: '/merch/downloadables/professionald.psd',
-        downloadName: 'Professional_D ACWHP Merch.psd'
+        downloadFile: '/merch/downloadables/professionald-merch.zip',
+        downloadName: 'Professional_D ACWHP Merch.zip'
     },
     {
         id: 4,
@@ -81,8 +81,8 @@ const MERCH_ITEMS = [
                 ],
             },
         ],
-        image: '/merch/merchmedia/moni.webp',
-        downloadFile: '/merch/downloadables/moni.zip',
+        image: '/merch/merchmedia/moni.gif',
+        downloadFile: '/merch/downloadables/moni-merch.zip',
         downloadName: 'Moni ACWHP Merch.zip'
     },
     {
@@ -98,7 +98,7 @@ const MERCH_ITEMS = [
             },
         ],
         image: '/merch/merchmedia/draaug.gif',
-        downloadFile: '/merch/downloadables/draaug.zip',
+        downloadFile: '/merch/downloadables/draaug-merch.zip',
         downloadName: 'Draaug ACWHP Merch.zip'
     },
     {
@@ -115,7 +115,7 @@ const MERCH_ITEMS = [
             },
         ],
         image: '/merch/merchmedia/attila.webp',
-        downloadFile: '/merch/downloadables/attila.zip',
+        downloadFile: '/merch/downloadables/attila-merch.zip',
         downloadName: 'Attila ACWHP Merch.zip'
     }
 ];
@@ -224,7 +224,7 @@ function Merch() {
                     </span>
                 </div>
                     <a 
-                                    href="/merch/downloadables/outerlet_ptmnbptw.zip"
+                                    href="/merch/downloadables/outerlet-music.zip"
                                     download="Outerlet PTMNBPTW.zip"
                                     className="merch-card__download"
                                 >

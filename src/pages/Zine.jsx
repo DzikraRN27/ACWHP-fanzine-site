@@ -373,7 +373,7 @@ function Zine() {
 
                     <div className="zine-page-frame">
                         <Document
-                            file="/acwhp_single.pdf"
+                            file="/acwhp_digital_singles.pdf"
                             onLoadSuccess={onDocumentLoadSuccess}
                         loading={<p className="zine-loading">Loading zine…</p>}
                         >
@@ -475,8 +475,8 @@ function Zine() {
                     )}
         
                 <a 
-                href="acwhp_draft_.pdf"
-                download="ACWHP_zine.pdf"
+                href="acwhp_digital_spreads.pdf"
+                download="ACWHP_digital_zine.pdf"
                 className="zine-download-btn"
                 >
                     Download Zine (PDF)
