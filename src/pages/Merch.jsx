@@ -181,7 +181,7 @@ function Merch() {
                                             src="/DownloadButton.png"
                                             alt=""
                                             aria-hidden="true"
-                                            classname="merch-card__download-icon"
+                                            className="merch-card__download-icon"
                                         />
                                     <span>Download</span>
                                 </a>
@@ -232,7 +232,7 @@ function Merch() {
                                             src="/DownloadButton.png"
                                             alt=""
                                             aria-hidden="true"
-                                            classname="merch-card__download-icon"
+                                            className="merch-card__download-icon"
                                         />
                                     <span>Download</span>
                                 </a>
