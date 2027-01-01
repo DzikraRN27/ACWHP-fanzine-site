@@ -475,7 +475,7 @@ function Zine() {
                     )}
         
                 <a 
-                href="ACWHP_digital_zines.zip"
+                href="acwhp-digital-zine.zip"
                 download="ACWHP_digital_zine.zip"
                 className="zine-download-btn"
                 >
