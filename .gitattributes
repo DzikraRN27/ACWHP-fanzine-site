@@ -1,3 +1,6 @@
 public/acwhp_digital_spreads.pdf filter=lfs diff=lfs merge=lfs -text
 public/acwhp_digital_singlude=public/acwhp_digital_spreads.pdf filter=lfs diff=lfs merge=lfs -text
 public/acwhp_digital_singles.pdf filter=lfs diff=lfs merge=lfs -text
+/public/ACWHP_digital_zines.pdf filter=lfs diff=lfs merge=lfs -text
+public/ACWHP_digital_zines.pdf filter=lfs diff=lfs merge=lfs -text
+public/ACWHP_digital_zines.zip filter=lfs diff=lfs merge=lfs -text
